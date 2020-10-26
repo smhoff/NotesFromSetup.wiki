@@ -1,25 +1,36 @@
 ## System Requirements:
-* Visual Studio 2017
-* Visual Basic 6.0 (if editing COM+ or legacy apps)
-* SQL Server Management Studio (version?)
+* ~~Visual Studio 2017~~ Visual Studio 2019 [Visual Studio Download](https://visualstudio.microsoft.com/downloads/)
+* Visual Basic 6.0 (if editing COM+ or legacy apps) [Visual Basic 6.0 dowload for Windows 10](https://www.microsoft.com/en-us/download/details.aspx?id=5721)
+* SQL Server Management Studio (version ~~?~~ 18.7) [SSMS 18.7 download link](https://aka.ms/ssmsfullsetup)
 
 ## Installation Instructions:
 > Note: it is important that you do the first 2 step before cloning the repo (or large binary files may not work correctly)
 * download and install git: https://git-scm.com/downloads
   * you should use version `??` + (or run "`?????`")
+
 * download and install git-lfs: https://git-lfs.github.com/
-  * open "git bash" (windows search)
-  * at the "$" prompt, type; "`git lfs install`", and enter
-* clone repo (EXAMPLE AND ADDRESS)
+  * open "git bash" (windows search) Another excellent cli replacement is cmder can be installed using chocolatey. 
+    * [Chocolatey Package Manager for Windows](https://chocolatey.org/)
+    * [Cmder](https://chocolatey.org/packages/Cmder)
+  * at the "$" prompt, type; `git lfs install`, and press enter.
+
+* clone repo 
+```cmd
+   // open command prompt
+   // create working directory
+   mkdir c:\git // example
+   cd c:\git
+   git clone https://github.com/ma-dev-global/ma.git
+```
 
 ### Local System Setup
 The following is for setting up a locally run solution from your desktop.
 * setup machine.config files 
   * open ALL of your local machine.config files (need to be in "admin" mode to make changes)
     > NOTE: YOU SHOULD MAKE BACKUPS FIRST (JUST IN CASE)
-    * C:\Windows\Microsoft.NET\Framework\v2.0.50727\Config\machine.config
+    * C:\Windows\Microsoft.NET\Framework\v2.0.50727\Config\machine.config _(may not be present)_
     * C:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config
-    * C:\Windows\Microsoft.NET\Framework64\v2.0.50727\Config\machine.config
+    * C:\Windows\Microsoft.NET\Framework64\v2.0.50727\Config\machine.config _(may not be present)_
     * C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config
   * add the following `<section>`, `<connectionStrings>` and `<maSecurity>` information into the `<configuration>` node
 ```xml
@@ -61,7 +72,8 @@ The following is for setting up a locally run solution from your desktop.
 ```
 * setup system DSNs (odbc 32-bit)
   * open ODBC Data Source Administrator (32-bit)
-    * In Windows 7, navigate to: %systemdrive%\Windows\SysWoW64 folder and run Odbcad32.exe
+    * In Windows ~~7~~ 10, navigate to: `%systemdrive%\Windows\SysWoW64` folder and run `Odbcad32.exe`
+         * You can also hit the `Windows Key + r` and type `Odbcad32.exe`
   * select "System DSN" tab
   * create "SQL Server" DSN's for the following (with sql server authentication):
     * Core - point to "`core`" db on your dev server, using your user/password
@@ -230,3 +242,4 @@ A more-detailed approach is to configure your computer system to trust the IIS E
   
 
 * Return to browser and refresh
+
